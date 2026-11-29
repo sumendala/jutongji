@@ -1,0 +1,20 @@
+# 聚统计（JuTongJi）— 示例域名 https://your-domain.example/，部署后改成你自己的域名
+# 官网首页与三份公开文档可索引，控制台 / 账号 / 接口 / 运维脚本不对外开放抓取
+# 注意：/assets/ 与采集脚本必须允许抓取，否则搜索引擎拿不到 CSS，页面渲染判读会失真
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /terms.html
+Allow: /privacy.html
+Allow: /plan.html
+Allow: /assets/
+Allow: /jutongji.js
+Disallow: /data.html
+Disallow: /login.html
+Disallow: /account.html
+Disallow: /api/
+Disallow: /deploy/
+Disallow: /tools/
+Disallow: /data/
+
+Sitemap: https://your-domain.example/sitemap.xml

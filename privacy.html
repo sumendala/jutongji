@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐私政策 - 聚统计（JuTongJi）</title>
+<meta name="description" content="聚统计（JuTongJi）隐私政策：逐条说明采集的字段、不采集的内容、存储位置与保留期限、第三方共享、浏览器本地存储、登录会话 cookie、数据安全措施与用户权利。最后更新 2026-11-22。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://your-domain.example/privacy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/landing.css">
+<style>
+/* 文档页补充样式：landing.css 未覆盖长文排版，这里只补最小必要部分，并沿用其变量 */
+.doc-hero{background:linear-gradient(135deg,#f8fafc,#eff6ff);border-bottom:1px solid var(--line)}
+.doc-hero .wrap{padding:52px 0 44px}
+.doc-updated{display:inline-block;font-size:12.5px;color:var(--brand-deep);background:var(--brand-soft);border:1px solid #dbeafe;padding:5px 12px;border-radius:20px;margin-bottom:18px}
+.doc-hero h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;margin:0 0 12px;font-weight:800}
+.doc-hero .lead{font-size:15.5px;color:var(--muted);margin:0;max-width:720px;line-height:1.8}
+.doc-main{padding:52px 0 80px}
+.doc-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;align-items:start}
+.doc-toc{position:sticky;top:84px;border:1px solid var(--line);border-radius:var(--r);padding:18px;background:#fff;font-size:13px}
+.doc-toc h5{margin:0 0 10px;font-size:12px;font-weight:650}
+.doc-toc a{display:block;color:var(--muted);padding:5px 0;line-height:1.5}
+.doc-toc a:hover{color:var(--brand)}
+.doc-body{min-width:0;max-width:780px}
+.doc-sec{margin-bottom:44px;scroll-margin-top:84px}
+.doc-sec h2{font-size:20px;font-weight:700;letter-spacing:-.3px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.doc-sec h2 .n{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:7px;padding:2px 9px;margin-right:10px;vertical-align:middle}
+.doc-sec h3{font-size:15px;font-weight:650;margin:22px 0 10px;color:var(--ink)}
+.doc-sec p,.doc-sec li{font-size:14px;color:var(--ink2);line-height:1.9}
+.doc-sec p{margin:0 0 14px}
+.doc-sec ul,.doc-sec ol{margin:0 0 14px;padding-left:22px}
+.doc-sec li{margin-bottom:7px}
+.doc-sec li::marker{color:var(--faint)}
+.doc-sec a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.doc-sec strong{color:var(--ink);font-weight:650}
+.note{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;padding:14px 16px;margin:16px 0;font-size:13px;color:var(--ink2);line-height:1.8}
+.note.warn{border-left-color:#d97706;background:#fffbeb;border-color:#fde68a}
+.note b{color:var(--ink)}
+.foot-links a{color:var(--faint);margin-left:16px}
+.foot-links a:hover{color:var(--brand)}
+@media(max-width:860px){.doc-layout{grid-template-columns:1fr;gap:0}.doc-toc{position:static;margin-bottom:32px}.doc-main{padding:38px 0 60px}}
+</style>
+</head>
+<body>
+
+<!-- ===== 内测邀请制公告（结束内测时由 regconf.beta 自动隐藏） ===== -->
+<div class="beta-bar" id="betaBar">
+  <div class="wrap">
+    <span class="beta-tag">公告</span>
+    <b>本站不开放自助注册，私有化部署与后台演示请邮件预约。</b>
+    <span class="beta-more"><a href="mailto:you@example.com">预约演示 →</a> · <a href="plan.html">套餐与配额</a></span>
+  </div>
+</div>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="聚统计 首页">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      聚统计
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="terms.html">服务条款</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="plan.html">套餐与配额</a>
+    </nav>
+    <div class="nav-act">
+      <a class="btn" href="login.html">登录</a>
+      <a class="btn primary" href="data.html">进入控制台</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- ===== 标题 ===== -->
+<section class="doc-hero">
+  <div class="wrap">
+    <span class="doc-updated">最后更新 2026-11-22</span>
+    <h1>隐私政策</h1>
+    <p class="lead">本政策说明 <strong>聚统计（JuTongJi）</strong> 在 <strong>https://your-domain.example/</strong> 运营的网站统计服务，收集什么、不收集什么、存在哪里、保留多久，以及你拥有哪些权利。本服务以自用为主、逐步开放，隐私设计以「尽量少收集」为原则。</p>
+  </div>
+</section>
+
+<!-- ===== 正文 ===== -->
+<main class="doc-main">
+  <div class="wrap doc-layout">
+    <aside class="doc-toc" aria-label="本页目录">
+      <h5>目录</h5>
+      <a href="#s1">01 我们是谁</a>
+      <a href="#s2">02 采集哪些数据</a>
+      <a href="#s3">03 不采集什么</a>
+      <a href="#s4">04 存储位置与保留期限</a>
+      <a href="#s5">05 第三方共享</a>
+      <a href="#s6">06 浏览器本地存储</a>
+      <a href="#s7">07 Cookie 与登录会话</a>
+      <a href="#s8">08 数据安全措施</a>
+      <a href="#s9">09 你的权利</a>
+      <a href="#s10">10 儿童</a>
+      <a href="#s11">11 政策变更</a>
+      <a href="#s12">12 联系邮箱</a>
+    </aside>
+
+    <div class="doc-body">
+
+      <section class="doc-sec" id="s1">
+        <h2><span class="n">01</span>我们是谁</h2>
+        <p>本服务由本站 <strong>聚统计</strong>（JuTongJi，品牌名取自 <code>config.php</code> 的 <code>UT_BRAND</code>）运营，对外唯一域名为 <a href="https://your-domain.example/">https://your-domain.example/</a>。</p>
+        <p>这是一套自托管的网站访问统计服务：技术栈为 PHP 8.1 + SQLite（WAL）+ 原生 JS，零第三方依赖；北京服务器仅做异地冷备，不参与实时采集链路。站长把 <code>jutongji.js</code> 放到自己网站根目录，页面里加一行 script，或引用统计服务器上的通用脚本完成采集。日志侧与 JS 埋点双轨并存，看板默认以 JS 埋点为准；会话按「30 分钟无活动算新会话」切分。</p>
+        <p>本政策同时覆盖两类数据：<strong>访客访问数据</strong>（在你的站点上由采集脚本产生）与<strong>账号数据</strong>（你注册、登录控制台时产生）。</p>
+      </section>
+
+      <section class="doc-sec" id="s2">
+        <h2><span class="n">02</span>采集哪些数据</h2>
+        <p>采集脚本在你站点页面上回传以下字段，用于生成访问统计：</p>
+        <ul>
+          <li><strong>页面 URL</strong> 与<strong>页面标题</strong>；</li>
+          <li><strong>Referer</strong>（来源地址），用于来源域名与来源类型归类；</li>
+          <li><strong>屏幕尺寸</strong> 与<strong>浏览器语言</strong>；</li>
+          <li><strong>User-Agent</strong>，据此判断设备、浏览器、操作系统，以及搜索引擎与爬虫类型；</li>
+          <li><strong>UTM 参数</strong>（营销投放参数）；</li>
+          <li><strong>停留时长</strong>（页面卸载时回传）；</li>
+          <li><strong>自定义事件名与事件属性</strong>（由站长按需埋点）；</li>
+          <li><strong>IP 相关信息</strong>：不保存明文 IP；仅保存 IP 的 <strong>SHA-256 哈希</strong>（用于「IP 数」统计与访客去重），以及由<strong>离线 IP 库</strong>当场推断出的<strong>国家 / 省 / 市</strong>名称；</li>
+          <li><strong>会话标记</strong>：按 30 分钟无活动切分新会话。</li>
+        </ul>
+        <div class="note">IP 哈希属于<strong>假名化而非匿名化</strong>；我们只把它用于计数与去重。地域由部署在服务器本地的离线 IP 库推断，明文 IP 查完即弃，不向任何第三方查询服务发送，也不与其他身份信息关联。账号侧仅保存你注册时填写的<strong>邮箱</strong>与登录所需的凭据，用于鉴权和必要通知。</div>
+      </section>
+
+      <section class="doc-sec" id="s3">
+        <h2><span class="n">03</span>不采集什么</h2>
+        <p>为控制隐私风险，以下内容<strong>明确不采集、不存储</strong>：</p>
+        <ul>
+          <li><strong>不采集表单内容</strong>：输入框里填写的文字、账号、密码、留言等一概不读取；</li>
+          <li><strong>不采集页面正文</strong>：不抓取、不上传你页面的文字内容；</li>
+          <li><strong>不存明文 IP</strong>：数据库里没有明文 IP，只有其 SHA-256 哈希；</li>
+          <li><strong>不使用 cookie</strong> 做访客追踪（关于登录会话的唯一例外见第 07 节）；</li>
+          <li><strong>不提供精确定位</strong>：地域只按 IP 推断到省 / 市，不采集 GPS、基站、Wi-Fi 等精确位置信息。</li>
+        </ul>
+        <div class="note warn"><b>边界提醒：</b>热力图、行为回放、转化漏斗、实时监控告警等功能均未上线，本政策不描述任何未实现的数据处理能力。</div>
+      </section>
+
+      <section class="doc-sec" id="s4">
+        <h2><span class="n">04</span>存储位置与保留期限</h2>
+        <ul>
+          <li><strong>主存储：</strong>数据保存在本站位于<strong>泰国</strong>的服务器上的本地 <strong>SQLite</strong> 数据库（WAL 模式），采集脚本、回传端点与数据都在同一套自建服务里。</li>
+          <li><strong>冷备：</strong><strong>北京</strong>服务器仅做异地冷备，不参与实时采集链路、不处理实时访客请求。</li>
+          <li><strong>保留期限：</strong>访问数据默认保留 <strong>90 天</strong>；站长可自行在 <strong>7~730 天</strong>之间设置保留期，到期由系统自动清理。</li>
+          <li>浏览器本地存储中的标识（见第 06 节）保存在访客自己的浏览器里，清除行为由访客控制。</li>
+        </ul>
+      </section>
+
+      <section class="doc-sec" id="s5">
+        <h2><span class="n">05</span>第三方共享</h2>
+        <ul>
+          <li>我们<strong>不向第三方出售、出租或共享</strong>你的站点数据或账号数据。</li>
+          <li><strong>不接入任何第三方统计、广告或分析 SDK</strong>；页面不引用外部 CDN、外部字体或 JS 框架。</li>
+          <li>采集脚本与回传端点都在本站自有服务里，不会把访客数据发给第三方。</li>
+        </ul>
+      </section>
+
+      <section class="doc-sec" id="s6">
+        <h2><span class="n">06</span>浏览器本地存储</h2>
+        <p>访客去重与会话切分依赖浏览器自身的存储，不依赖服务端下发标识：</p>
+        <ul>
+          <li><strong>localStorage</strong> 保存 <code>visitor_id</code>，用于识别访客并去重；</li>
+          <li><strong>sessionStorage</strong> 保存<strong>会话标记</strong>，配合「30 分钟无活动算新会话」规则切分会话；</li>
+          <li>这些标识由访客浏览器在对应站点下本地保存，<strong>不写入 cookie、不跨站共享</strong>；</li>
+          <li><strong>用户可自行清除：</strong>你可以在浏览器设置中清除对应站点的本地存储，清除后该浏览器会被按新访客重新计数。</li>
+        </ul>
+      </section>
+
+      <section class="doc-sec" id="s7">
+        <h2><span class="n">07</span>Cookie 与登录会话</h2>
+        <p><strong>统计采集不使用 cookie</strong>，也不依赖 cookie 识别访客或去重（见第 03、06 节）。</p>
+        <p>但需如实说明：<strong>本站控制台的登录态依赖 PHP session</strong>，会在浏览器写入<strong>一个 HTTP-only 的会话 cookie</strong>，仅用于维持后台登录状态。它只作用于访问 <code>your-domain.example</code> 后台的站长本人，<strong>不用于访客追踪、不参与统计去重、不会写到你站点的访客浏览器上</strong>；退出登录后该会话即失效。</p>
+        <div class="note">也就是说：「不用 cookie」指的是访客统计链路；登录后台维持身份所用的这一个会话 cookie 是例外，且被限定为 HTTP-only 的会话用途。</div>
+      </section>
+
+      <section class="doc-sec" id="s8">
+        <h2><span class="n">08</span>数据安全措施</h2>
+        <ul>
+          <li><strong>webroot 外存储：</strong>SQLite 数据库文件放在 Web 根目录之外，无法通过 URL 直接下载。</li>
+          <li><strong>后台鉴权：</strong>控制台与数据接口都需要登录鉴权，未登录不能读取统计数据。</li>
+          <li><strong>站点隔离：</strong>每个站点有独立的 <code>site_key</code>，不同站点的数据互相隔离、互不可见。</li>
+          <li><strong>采集防护：</strong>采集端点有每分钟请求限流与 User-Agent 反作弊处理；本站不开放自助注册，账号由管理员开通。</li>
+        </ul>
+        <p>以上为已实现的工程措施，不含性能或效果承诺。</p>
+      </section>
+
+      <section class="doc-sec" id="s9">
+        <h2><span class="n">09</span>你的权利</h2>
+        <ul>
+          <li><strong>导出：</strong>可把查询结果导出为 CSV，也可发起<strong>账号数据全量导出</strong>。</li>
+          <li><strong>删除站点：</strong>可在控制台自助删除单个站点。</li>
+          <li><strong>注销账号：</strong>可自助注销账号，<strong>注销会连带删除该账号下的统计数据</strong>；操作前请先导出需要保留的数据。</li>
+          <li><strong>清除本地存储：</strong>可自行清除浏览器 localStorage 中的 <code>visitor_id</code> 与 sessionStorage 中的会话标记。</li>
+          <li>如需协助处理以上权利，或对你的数据有疑问，请通过第 12 节邮箱联系。</li>
+        </ul>
+      </section>
+
+      <section class="doc-sec" id="s10">
+        <h2><span class="n">10</span>儿童</h2>
+        <p>本服务面向网站运营者，不面向儿童，也不会刻意收集儿童个人信息。若你是监护人并发现相关情况，请通过下方邮箱联系我们处理。</p>
+      </section>
+
+      <section class="doc-sec" id="s11">
+        <h2><span class="n">11</span>政策变更</h2>
+        <p>本政策如有更新，我们会修改本页「最后更新」日期，并在合理范围内通过站内方式提示；重大变更会尽量提前说明。继续使用即视为知悉更新后的政策。</p>
+      </section>
+
+      <section class="doc-sec" id="s12">
+        <h2><span class="n">12</span>联系邮箱</h2>
+        <p>有关本政策或你数据的问题，请发送邮件至本站唯一对外联系邮箱：<strong><a href="mailto:admin@example.com">admin@example.com</a></strong>。</p>
+        <p>相关文档：<a href="terms.html">服务条款</a> · <a href="plan.html">套餐与配额</a> · <a href="index.html">返回首页</a>。</p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="" width="30" height="30">
+          聚统计
+        </a>
+        <p>自托管的网站访问统计（JuTongJi）。PHP 8.1 + SQLite（WAL）+ 原生 JS，零第三方依赖；数据留在自己的服务器里。</p>
+      </div>
+      <div class="foot-col"><h5>产品</h5><a href="index.html">首页</a><a href="login.html">登录 / 注册</a><a href="data.html">数据控制台</a><a href="plan.html">套餐与配额</a></div>
+      <div class="foot-col"><h5>文档</h5><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a><a href="plan.html">套餐与配额</a></div>
+      <div class="foot-col"><h5>联系</h5><a href="mailto:admin@example.com">admin@example.com</a><span>对外唯一域名 your-domain.example</span></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 聚统计（JuTongJi）· your-domain.example</span>
+      <span class="foot-links"><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a><a href="plan.html">套餐与配额</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav'), t = document.getElementById('navToggle');
+  t.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      nav.classList.remove('open'); t.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+<script>
+// 公告文案与开关由后端 regconf 统一给出，结束内测后自动隐藏，避免多页口径不一致
+fetch('api/auth.php?action=regconf', {credentials:'same-origin'})
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    var bar = document.getElementById('betaBar');
+    if (!bar) return;
+    if (d.notice) { var b = bar.querySelector('b'); if (b) b.textContent = d.notice; }
+    if (d.beta === false) bar.style.display = 'none';
+  }).catch(function(){});
+</script>
+</body>
+</html>

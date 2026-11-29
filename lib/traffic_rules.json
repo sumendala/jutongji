@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updated": "2026-11-22",
+  "note": "聚统计 统一流量分类规则：PHP 采集/展示、SQL 历史回填、Python 日志导入三处共用。关键词一律小写子串，不用正则，保证三处口径完全一致。加新爬虫只改本文件。",
+  "labels": {
+    "human": "有效访问",
+    "search": "搜索引擎",
+    "ai": "AI / 大模型",
+    "scanner": "扫描探测",
+    "tool": "工具 / 监控",
+    "other": "其他爬虫"
+  },
+  "order": ["scanner", "ai", "search", "tool", "other"],
+  "exempt_ua": ["robot-cleaner"],
+  "exempt_note": "真人 UA 里偶然含 bot/robot 等字样时优先豁免，避免误杀；命中的直接判有效访问。",
+  "types": {
+    "scanner": {
+      "ua": ["masscan", "nmap", "wpscan", "zgrab", "sqlmap", "nikto", "nessus", "acunetix", "dirbuster", "gobuster", "hydra", "metasploit", "censys", "shodan", "expanse", "internet-measurement", "netcraft", "w3af", "arachni", "xray", "awvs"],
+      "url": [".env", ".git/", "wp-", "wp-login", "/admin", ".asp", ".sql", ".bak", ".zip", "appsettings", "service_account", "oai_config", "phpmyadmin", "xmlrpc.php", "shell.php", "/.well-known/", "actuator", "solr/", "jenkins/"]
+    },
+    "ai": {
+      "ua": ["gptbot", "chatgpt-user", "oai-searchbot", "claudebot", "anthropic-ai", "perplexitybot", "bytespider", "ccbot", "meta-externalagent", "facebookexternal", "amazonbot", "google-extended", "applebot-extended", "azureai-searchbot", "cohere-ai", "ai2bot", "diffbot", "timpibot", "omgili", "imagesiftbot", "youbot", "scrapy", "webzio-extended", "bedrockbot", "klarna", "velenpublicwebcrawler"]
+    },
+    "search": {
+      "ua": ["baiduspider", "googlebot", "bingbot", "360spider", "sogou", "yisouspider", "petalbot", "googleother", "google-inspectiontool", "mediapartners", "feedfetcher", "yandexbot", "duckduckbot", "shenma", "sm.cn", "haosouspider", "toutiaospider", "applebot", "seznambot", "ia_archiver", "slurp", "msnbot", "teoma", "archive.org_bot", "qwantbot", "mojeekbot", "exabot", "gigabot"]
+    },
+    "tool": {
+      "ua": ["curl", "wget", "python", "go-http", "libwww", "okhttp", "postman", "httpie", "node-fetch", "axios", "java/", "headlesschrome", "headless", "phantomjs", "playwright", "puppeteer", "selenium", "lighthouse", "pingdom", "uptime", "gtmetrix", "pagespeed", "w3c_validator", "validator", "ahrefs", "semrush", "dotbot", "mj12bot", "chrome-lighthouse", "statuscake", "site24x7"]
+    },
+    "other": {
+      "ua": ["bot", "spider", "crawl", "slurp", "archiver", "crawler", "+http", "+https"],
+      "note": "兜底：不明确属于以上几类，但带明显爬虫特征或 +http(s):// 官方署名的 UA。"
+    }
+  },
+  "client_signals": ["webdriver", "phantom", "headless", "ua_bot"],
+  "client_signals_note": "jutongji.js 上报的客户端信号仅作辅助判据（可伪造）：UA 未命中规则但信号命中时归 tool。主判据始终是服务端看到的 UA 与 URL。"
+}

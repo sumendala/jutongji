@@ -1,0 +1,27 @@
+# 运行期数据 / 密钥（绝不入库）
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.key
+secret*
+mail.json
+remote_db.json
+invite.code
+
+# 私有运维脚本（双机冷备/校准/巡检不开源，本地保留不入库）
+deploy/_*.sh
+deploy/_*.py
+tools/
+
+# 浏览器快照 / 缓存 / 截图
+.playwright-cli/
+__pycache__/
+*.pyc
+ut_*.png
+
+# 本地说明（含内部策略，不入库）
+开源脱敏清单.md
+两周观察台账.md
+待改进清单与商业化评估.md

@@ -1,0 +1,30 @@
+server
+{
+    listen 80;
+    listen 8081;
+    # 改成你自己的域名
+    server_name your-domain.example;
+    root /path/to/webroot;
+    index index.html index.php;
+    access_log /path/to/logs/access.log;
+    error_log  /path/to/logs/error.log;
+
+    include enable-php-81.conf;
+
+    location = /init.php { deny all; }
+    location ^~ /deploy/ { deny all; }
+    location ^~ /tools/ { deny all; }
+    location = /api/mailer.php { deny all; }
+    location ~ /\.(?!well-known) { deny all; }
+    location ~ \.(db|sqlite|log|bak|ini)$ { deny all; }
+    location ~ .*\.(js|css)$ { expires 1h; }
+}
+
+# 可选：若要合并 www 到主域，下面放开这段（注意给采集 POST 单独返回 204，
+# 否则 301 会把 POST 变 GET 丢掉 body）：
+# server {
+#   listen 80;
+#   server_name www.your-domain.example;
+#   location = /api/collect.php { access_log off; return 204; }
+#   location / { return 301 https://your-domain.example$request_uri; }
+# }

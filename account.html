@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>账号与数据 - 聚统计（JuTongJi）</title>
+<meta name="description" content="聚统计（JuTongJi）账号中心：查看套餐与配额、导出全部数据、注销账号、管理邮箱验证。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://your-domain.example/account.html">
+<link rel="stylesheet" href="assets/app.css?v=20261129b">
+<style>
+.acct{background:#f6f8fc;min-height:100vh;padding:28px 18px 60px}
+.acct .bx{max-width:880px;margin:0 auto}
+.acct .top{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.acct .top .grow{flex:1}
+.acct h1{font-size:21px;margin:0 0 4px}
+.acct .sub{color:#64748b;font-size:13px;margin:0 0 24px}
+.card{background:#fff;border:1px solid #e5eaf3;border-radius:14px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 10px rgba(20,40,90,.03)}
+.card h2{font-size:15px;margin:0 0 14px;color:#0f172a}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:9px 14px;font-size:14px;color:#334155}
+.kv b{font-weight:500;color:#64748b}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:#e8f0ff;color:#1d4ed8;font-size:12px}
+.pill.gray{background:#f1f5f9;color:#64748b}
+.pill.warn{background:#fff4e5;color:#b45309}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{font-size:12px;color:#64748b;line-height:1.7;margin:12px 0 0}
+.msg{font-size:13px;min-height:18px;margin-top:10px;color:#0f172a}
+hr{border:0;border-top:1px solid #eef2f8;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #eef2f8}
+th{color:#64748b;font-weight:500}
+select{padding:5px 8px;border:1px solid #d7e0ee;border-radius:7px;background:#fff;font-size:13px}
+.links a{color:#2563eb;font-size:13px;margin-right:16px;text-decoration:none}
+.links a:hover{text-decoration:underline}
+</style>
+</head>
+<body class="acct">
+<div class="bx">
+  <div class="top">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="26" height="26">聚统计</a>
+    <span class="grow"></span>
+    <a class="btn small" href="data.html">返回控制台</a>
+    <button class="btn small" id="logout">退出</button>
+  </div>
+  <h1>账号与数据</h1>
+  <p class="sub">套餐配额、全量导出、邮箱验证与账号注销。</p>
+
+  <div class="card">
+    <h2>账号信息</h2>
+    <div class="kv" id="kv"><b>加载中…</b><span></span></div>
+    <div id="verifyBox" style="display:none;margin-top:14px" class="row">
+      <span class="pill warn">邮箱未验证</span>
+      <button class="btn small" id="resend">重发验证邮件</button>
+      <span class="msg" id="verifyMsg"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>套餐与配额</h2>
+    <div id="planBox" class="kv"></div>
+    <p class="hint">免费版限 1 个站点。需要更多站点或更高配额，请查看<a href="plan.html" style="color:#2563eb">套餐与配额</a>说明并联系管理员调整；本站暂不提供在线支付。</p>
+  </div>
+
+  <div class="card">
+    <h2>你的数据</h2>
+    <p style="font-size:13px;color:#475569;margin:0 0 12px">可随时导出该账号下所有站点与访问明细（JSON），或注销账号并连带删除全部统计数据。</p>
+    <div class="row">
+      <button class="btn primary small" id="exportAll">导出全部数据（JSON）</button>
+      <button class="btn small" id="exportSites">导出站点与配置</button>
+    </div>
+    <hr>
+    <h2 style="color:#b91c1c">注销账号</h2>
+    <p style="font-size:13px;color:#475569;margin:0 0 12px">不可撤销：将删除你名下所有站点、访问明细与事件数据（含异地冷备）。请输入账号邮箱确认。</p>
+    <div class="row">
+      <input class="form-input" id="confirmEmail" placeholder="输入账号邮箱" style="max-width:280px">
+      <button class="btn small" id="delAcct" style="color:#b91c1c;border-color:#fecaca">确认注销</button>
+    </div>
+    <div class="msg" id="delMsg"></div>
+  </div>
+
+  <div class="card" id="adminCard" style="display:none">
+    <h2>管理员 · 用户与套餐</h2>
+    <div id="userList"></div>
+    <div class="msg" id="adminMsg"></div>
+  </div>
+
+  <div class="card links">
+    <a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a><a href="plan.html">套餐与配额</a>
+    <p class="hint">© 2026 聚统计（JuTongJi）· your-domain.example · 数据保留默认 90 天，到期自动清理</p>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const post = async (url, data) => {
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    credentials:'same-origin', body: JSON.stringify(data||{})});
+  return r.json();
+};
+let me = null;
+
+async function load() {
+  const r = await fetch('api/auth.php?a=account', {credentials:'same-origin'});
+  const d = await r.json();
+  if (!d.ok || !d.logged_in) { location.href = 'login.html'; return; }
+  me = d;
+  const u = d.user;
+  $('#kv').innerHTML =
+    '<b>邮箱</b><span>' + u.email + '</span>' +
+    '<b>角色</b><span>' + (u.role === 'admin' ? '管理员' : '站长') + '</span>' +
+    '<b>套餐</b><span><span class="pill">' + u.plan + '</span></span>' +
+    '<b>注册时间</b><span>' + u.created_at + '</span>' +
+    '<b>邮箱验证</b><span>' + (d.verify_required
+      ? (d.verified ? '<span class="pill">已验证</span>' : '<span class="pill warn">未验证</span>')
+      : '<span class="pill gray">当前未启用强制验证</span>') + '</span>';
+  $('#planBox').innerHTML =
+    '<b>当前站点</b><span>' + d.site_count + ' 个</span>' +
+    '<b>配额上限</b><span>' + (d.limit > 1000 ? '不限' : d.limit + ' 个站点') + '</span>' +
+    '<b>数据保留</b><span>每站可设 7~730 天，默认 90 天</span>';
+  $('#verifyBox').style.display = (d.verify_required && !d.verified) ? 'flex' : 'none';
+  if (u.role === 'admin') { $('#adminCard').style.display = 'block'; loadUsers(); }
+}
+
+async function loadUsers() {
+  const d = await (await fetch('api/auth.php?a=users', {credentials:'same-origin'})).json();
+  if (!d.ok) { $('#adminMsg').textContent = d.message || '读取失败'; return; }
+  let h = '<table><tr><th>ID</th><th>邮箱</th><th>角色</th><th>站点数</th><th>套餐</th><th></th></tr>';
+  d.users.forEach(x => {
+    h += '<tr><td>' + x.id + '</td><td>' + x.email + '</td><td>' + x.role + '</td><td>' + x.site_count + '</td>' +
+      '<td><select data-uid="' + x.id + '">' +
+      ['free','pro','admin'].map(p => '<option value="' + p + '"' + (p === x.plan ? ' selected' : '') + '>' + p + '</option>').join('') +
+      '</select></td><td><button class="btn small" data-save="' + x.id + '">保存</button></td></tr>';
+  });
+  $('#userList').innerHTML = h + '</table>';
+  $('#userList').addEventListener('click', async e => {
+    const id = e.target.dataset.save;
+    if (!id) return;
+    const plan = $('#userList select[data-uid="' + id + '"]').value;
+    const r = await post('api/auth.php?a=set_plan', {user_id: +id, plan});
+    $('#adminMsg').textContent = r.ok ? '已更新' : (r.message || '失败');
+  }, {once:false});
+}
+
+$('#logout').onclick = async () => { await post('api/auth.php?a=logout'); location.href = 'login.html'; };
+$('#exportAll').onclick = () => { location.href = 'api/auth.php?a=export_all'; };
+$('#exportSites').onclick = () => { location.href = 'api/auth.php?a=export_sites'; };
+$('#resend').onclick = async () => {
+  const r = await post('api/auth.php?a=resend_verify');
+  $('#verifyMsg').textContent = r.ok ? '验证邮件已发送，请查收' : (r.message || '发送失败');
+};
+$('#delAcct').onclick = async () => {
+  if ($('#confirmEmail').value.trim().toLowerCase() !== me.user.email.toLowerCase()) {
+    $('#delMsg').textContent = '邮箱不匹配，未执行'; return;
+  }
+  if (!confirm('确认永久删除该账号及其全部统计数据？此操作不可撤销。')) return;
+  const r = await post('api/auth.php?a=delete_account', {confirm: $('#confirmEmail').value.trim()});
+  $('#delMsg').textContent = r.ok ? '已注销，即将跳转' : (r.message || '失败');
+  if (r.ok) setTimeout(() => location.href = 'index.html', 1200);
+};
+load();
+</script>
+</body>
+</html>

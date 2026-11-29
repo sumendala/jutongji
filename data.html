@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据中心 - 聚统计（JuTongJi）</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=20261129b">
+</head>
+<body class="console">
+<header class="topbar">
+  <div class="wrap row">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="26" height="26">聚统计</a>
+    <span class="tag">v0.1</span>
+    <div class="grow"></div>
+    <span id="who" class="who"></span>
+    <button id="logout" class="btn small">退出</button>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <select id="siteSel" class="form-input"></select>
+  <label>从 <input type="date" id="from" class="form-input"></label>
+  <label>至 <input type="date" id="to" class="form-input"></label>
+  <select id="srcSel" class="form-input">
+    <option value="">自动（推荐）</option><option value="js">仅 JS 埋点</option><option value="log">仅服务器日志</option><option value="all">全部（含重复，勿作口径）</option>
+  </select>
+  <button id="d1" class="btn small">今天</button>
+  <button id="d7" class="btn small">近7天</button>
+  <button id="d30" class="btn small">近30天</button>
+  <select id="trafficSel" class="form-input" title="访客类型：默认全部，所有访问都带分类标识">
+    <option value="">全部访问（带标识）</option>
+    <option value="human">仅有效访问</option>
+    <option value="search">仅搜索引擎</option>
+    <option value="ai">仅 AI / 大模型</option>
+    <option value="scanner">仅扫描探测</option>
+    <option value="tool">仅工具 / 监控</option>
+    <option value="other">仅其他爬虫</option>
+    <option value="bot">全部非人工</option>
+  </select>
+  <button id="refresh" class="btn primary small">刷新</button>
+  <button id="export" class="btn small">导出 CSV</button>
+</div>
+
+<div class="wrap layout">
+  <aside class="side">
+    <section class="nav-grp">
+      <div class="nav-title">概览</div>
+      <a data-mod="allsites" class="active">站点总览</a>
+      <a data-mod="overview">访问概况</a>
+      <a data-mod="trend">趋势分析</a>
+      <a data-mod="daily">数据日报</a>
+      <a data-mod="online">实时访客</a>
+    </section>
+    <section class="nav-grp">
+      <div class="nav-title">来路</div>
+      <a data-mod="referrer">来源域名</a>
+      <a data-mod="refkind">来源类型</a>
+      <a data-mod="utm">UTM 营销</a>
+    </section>
+    <section class="nav-grp">
+      <div class="nav-title">内容</div>
+      <a data-mod="pages">受访页面</a>
+      <a data-mod="entry">入口页面</a>
+      <a data-mod="exit">退出页面</a>
+    </section>
+    <section class="nav-grp">
+      <div class="nav-title">访客</div>
+      <a data-mod="device">设备</a>
+      <a data-mod="browser">浏览器</a>
+      <a data-mod="os">操作系统</a>
+      <a data-mod="screen">屏幕</a>
+      <a data-mod="region">地域分布</a>
+      <a data-mod="traffic">访客类型</a>
+      <a data-mod="loyalty">新老访客</a>
+    </section>
+    <section class="nav-grp">
+      <div class="nav-title">明细与质量</div>
+      <a data-mod="access">访问明细</a>
+      <a data-mod="spider">爬虫与扫描</a>
+      <a data-mod="aibots">AI 爬虫</a>
+      <a data-mod="quality">数据质量</a>
+      <a data-mod="events">自定义事件</a>
+      <a data-mod="evtprops">事件属性</a>
+    </section>
+    <section class="nav-grp">
+      <div class="nav-title">管理</div>
+      <a data-mod="sites">站点管理</a>
+      <a data-mod="code">接入代码</a>
+      <a data-mod="status">系统状态</a>
+      <a href="account.html">账号与数据</a>
+      <a href="plan.html">套餐与配额</a>
+    </section>
+    <section class="nav-grp nav-grp--plan">
+      <div class="nav-title">未实现（后续规划）</div>
+      <span class="muted">热力图 · 行为回放 · 转化漏斗 · 预警 · 登录用户打通 · 排除自己访问</span>
+    </section>
+  </aside>
+  <main id="main" class="main"><div class="empty">加载中…</div></main>
+</div>
+<script src="assets/app.js?v=20261129b"></script>
+<script async src="/jutongji.js?v=7" data-site-key="YOUR_SITE_KEY" data-endpoint="https://your-domain.example"></script>
+</body>
+</html>

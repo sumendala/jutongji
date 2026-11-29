@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聚统计（JuTongJi） - 自托管网站访问统计｜隐私优先、零第三方依赖、数据自主可控</title>
+<meta name="description" content="聚统计（JuTongJi）支持私有化部署：把网站统计完整装进你自己的服务器，PHP 8 + SQLite 单文件、零第三方依赖、不存明文 IP。加一行 JS 采集 PV、UV、会话、来源与停留时长，也能导入 nginx 日志补齐历史数据。">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://your-domain.example/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://your-domain.example/">
+<meta property="og:site_name" content="聚统计（JuTongJi）">
+<meta property="og:title" content="聚统计（JuTongJi） - 自托管网站访问统计｜隐私优先、零第三方依赖">
+<meta property="og:description" content="支持私有化部署：把统计装进你自己的服务器。PHP 8 + SQLite 单文件、零第三方依赖、不存明文 IP，加一行 JS 即可采集。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/landing.css?v=20261129c">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"聚统计（JuTongJi）","alternateName":"JuTongJi","url":"https://your-domain.example/","inLanguage":"zh-CN"}
+</script>
+</head>
+<body>
+
+<!-- ===== 公告条：beta=false 时由 regconf 自动隐藏，不开放自助注册 ===== -->
+<div class="beta-bar" id="betaBar" style="display:none">
+  <div class="wrap">
+    <span class="beta-tag">公告</span>
+    <b>本站不开放自助注册，私有化部署与后台演示请邮件预约。</b>
+    <span class="beta-more"><a href="mailto:you@example.com">预约演示 →</a> · <a href="plan.html">套餐与配额</a></span>
+  </div>
+</div>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="聚统计 首页">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      聚统计 <span class="ver">v0.1</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">产品能力</a>
+      <a href="#private">私有化部署</a>
+      <a href="#collect">两种数据源</a>
+      <a href="#install">接入方式</a>
+      <a href="#privacy">隐私与边界</a>
+    </nav>
+    <div class="nav-act">
+      <a class="btn" href="login.html">登录</a>
+      <a class="btn primary" href="data.html">进入控制台</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>能看清爬虫与 AI 的极简私有统计 · 数据自主 · 零第三方依赖</p>
+      <h1>访问数据，<br>留在<em>你自己的服务器</em>上</h1>
+      <p class="sub">一套 PHP 8 + SQLite 的极简统计，<strong>可以整套装进你自己的服务器</strong>：数据不出内网、无第三方 SDK、不存明文 IP。<strong class="spot">每个访问当场分类——真人、搜索引擎、AI 爬虫、扫描器分开统计</strong>，GPTBot、BytesSpider、批量扫描一眼可辨，不再把爬虫当成「增长」。页面加一行 JS 就能采集 PV、UV、会话、来源与停留时长，也能导入历史 nginx 日志补齐过去的数据。</p>
+      <div class="hero-cta">
+        <a class="btn primary lg" href="#private">了解私有化部署 <span aria-hidden="true">→</span></a>
+        <a class="btn lg" href="data.html">打开数据看板</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>真人 / 搜索 / AI / 扫描器分开统计</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>数据不出自己的服务器</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>零第三方依赖</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>一行代码接入</span>
+      </div>
+    </div>
+
+    <!-- 界面示意自动轮播：纯 HTML/SVG 演示值，不含真实数据、真实账号或实时统计 -->
+    <div class="showcase">
+      <div class="showcase-stage">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i>
+            <span class="browser-url"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>https://stats.yoursite.com/data.html</span>
+            <span class="browser-live" id="scCounter">● 自动展示 · 第 1/4 页</span>
+          </div>
+          <div class="browser-screen">
+            <!-- 图1：站点总览 -->
+            <div class="pv-view on" data-view="allsites">
+              <div class="pv-top"><span class="chip">全部站点 ▾</span><span class="chip">近 30 天</span><span class="chip blue">多站汇总</span><span class="who">聚统计</span></div>
+              <div class="pv-kpis">
+                <div class="pv-kpi"><b>8</b><small>站点数</small></div>
+                <div class="pv-kpi"><b>902</b><small>今日总 IP</small></div>
+                <div class="pv-kpi"><b>1,284</b><small>今日总 PV</small></div>
+                <div class="pv-kpi"><b>12</b><small>当前在线</small></div>
+                <div class="pv-kpi"><b>9,231</b><small>区间总 IP</small></div>
+                <div class="pv-kpi"><b>12,840</b><small>区间总 PV</small></div>
+              </div>
+              <div class="pv-subtitle">各站流量一览 <small>按今日 IP 排序 · 点站点名进单站看板</small></div>
+              <div class="pv-table six">
+                <div class="tr th"><span>站点</span><span>今日 IP</span><span>今日 PV</span><span>在线</span><span>区间 IP</span><span>区间 PV</span></div>
+                <div class="tr"><span>mysite.com</span><span>128</span><span>184</span><span>3</span><span>1,520</span><span>4,120</span></div>
+                <div class="tr"><span>shop.example</span><span>96</span><span>142</span><span>2</span><span>1,140</span><span>3,286</span></div>
+                <div class="tr"><span>blog.example</span><span>74</span><span>108</span><span>1</span><span>880</span><span>2,048</span></div>
+                <div class="tr"><span>docs.example</span><span>52</span><span>76</span><span>—</span><span>690</span><span>1,764</span></div>
+              </div>
+              <div class="pv-note">各站相加得合计，同一访客访问多站会重复计入；数字为演示值，非真实统计。</div>
+            </div>
+            <!-- 图2：访问概况 -->
+            <div class="pv-view" data-view="overview">
+              <div class="pv-top"><span class="chip">mysite.com ▾</span><span class="chip">2026/11/22 – 11/28</span><span class="chip">全部数据源 ▾</span><span class="chip blue">刷新</span><span class="who">导出 CSV</span></div>
+              <div class="pv-kpis seven">
+                <div class="pv-kpi"><b>1,284</b><small>今日 PV</small></div>
+                <div class="pv-kpi"><b>963</b><small>今日访客</small></div>
+                <div class="pv-kpi"><b>902</b><small>今日 IP</small></div>
+                <div class="pv-kpi"><b>12,840</b><small>区间 PV</small></div>
+                <div class="pv-kpi"><b>9,231</b><small>区间访客</small></div>
+                <div class="pv-kpi"><b>33.3%</b><small>跳出率</small></div>
+                <div class="pv-kpi"><b>1,204</b><small>埋点 PV</small></div>
+              </div>
+              <div class="pv-chart">
+                <h6>PV 趋势</h6><p>示意曲线 · 非实时数据</p>
+                <svg viewBox="0 0 400 76" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b82f6" stop-opacity=".28"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 62H400M0 42H400M0 22H400" stroke="#eef2f7" stroke-width="1"/>
+                  <path d="M0 58 L40 52 L80 56 L120 34 L160 44 L200 26 L240 40 L280 18 L320 30 L360 12 L400 22 L400 76 L0 76Z" fill="url(#ag)"/>
+                  <path d="M0 58 L40 52 L80 56 L120 34 L160 44 L200 26 L240 40 L280 18 L320 30 L360 12 L400 22" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                  <circle cx="360" cy="12" r="3.5" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="pv-note">当前口径：JS 埋点为主，服务器日志另存不相加；日志缺失的指标显示「—」，不用 0 冒充。</div>
+            </div>
+            <!-- 图3：访客类型 -->
+            <div class="pv-view" data-view="traffic">
+              <div class="pv-top"><span class="chip">mysite.com ▾</span><span class="chip">近 7 天</span><span class="chip">真人 ▾</span><span class="chip blue">刷新</span><span class="who">导出 CSV</span></div>
+              <div class="pv-subtitle">访客类型构成 <small>采集当场分类，默认只看真人</small></div>
+              <div class="pv-mix">
+                <div class="mix-row"><span><i style="background:#16a34a"></i>真人</span><span class="mix-bar"><b style="width:76%;background:#16a34a"></b></span><em>76%</em></div>
+                <div class="mix-row"><span><i style="background:#2563eb"></i>搜索引擎</span><span class="mix-bar"><b style="width:11%;background:#2563eb"></b></span><em>11%</em></div>
+                <div class="mix-row"><span><i style="background:#7c3aed"></i>AI</span><span class="mix-bar"><b style="width:6%;background:#7c3aed"></b></span><em>6%</em></div>
+                <div class="mix-row"><span><i style="background:#dc2626"></i>扫描器</span><span class="mix-bar"><b style="width:4%;background:#dc2626"></b></span><em>4%</em></div>
+                <div class="mix-row"><span><i style="background:#d97706"></i>工具</span><span class="mix-bar"><b style="width:2%;background:#d97706"></b></span><em>2%</em></div>
+                <div class="mix-row"><span><i style="background:#94a3b8"></i>其他</span><span class="mix-bar"><b style="width:1%;background:#94a3b8"></b></span><em>1%</em></div>
+              </div>
+              <div class="pv-note">六类：真人 / 搜索 / AI / 扫描器 / 工具 / 其他。默认只看真人，想看全量在顶部切换。</div>
+            </div>
+            <!-- 图4：地域分布 -->
+            <div class="pv-view" data-view="region">
+              <div class="pv-top"><span class="chip on">按省份</span><span class="chip">按城市</span><span class="chip">按国家</span><span class="who">导出 CSV</span></div>
+              <div class="pv-subtitle">地域分布 <small>按省份 · 示意数据</small></div>
+              <div class="pv-table">
+                <div class="tr th"><span>地域</span><span>PV</span><span>UV</span><span>占比</span></div>
+                <div class="tr"><span>广东</span><span>386</span><span>291</span><span>30.1%</span></div>
+                <div class="tr"><span>北京</span><span>274</span><span>203</span><span>21.3%</span></div>
+                <div class="tr"><span>浙江</span><span>158</span><span>121</span><span>12.3%</span></div>
+                <div class="tr"><span>中国香港</span><span>96</span><span>74</span><span>7.5%</span></div>
+                <div class="tr"><span>未知</span><span>64</span><span>52</span><span>5.0%</span></div>
+              </div>
+              <div class="pv-note">按访客 IP 用离线库推断，省级可信、市级参考；IPv6 与内网 IP 显示「未知」，明文 IP 不落盘。</div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-progress"><span id="scBar"></span></div>
+        <div class="showcase-tabs" role="tablist" aria-label="界面示意切换">
+          <button type="button" class="sc-tab on" role="tab" aria-selected="true" data-view="allsites">站点总览</button>
+          <button type="button" class="sc-tab" role="tab" aria-selected="false" data-view="overview">访问概况</button>
+          <button type="button" class="sc-tab" role="tab" aria-selected="false" data-view="traffic">访客类型</button>
+          <button type="button" class="sc-tab" role="tab" aria-selected="false" data-view="region">地域分布</button>
+        </div>
+      </div>
+      <p class="preview-cap">界面示意（数字为纯演示值，非真实统计）· 自动轮播，点击标签可切换</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 事实条：只放可核实的技术事实 ===== -->
+<section class="facts">
+  <div class="wrap facts-in">
+    <div class="fact"><b>1 行</b><small>接入所需代码</small></div>
+    <div class="fact"><b>2 种</b><small>数据源：埋点 / 日志</small></div>
+    <div class="fact"><b>1 个文件</b><small>SQLite 即全部数据库</small></div>
+    <div class="fact"><b>90 天</b><small>默认数据留存</small></div>
+  </div>
+</section>
+
+<!-- ===== 主特性 ===== -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">What you get</p>
+      <h2>不是只有一个 PV 计数器</h2>
+      <p>访客、会话、停留时长、跳出率、来源、设备、蜘蛛与 AI 爬虫，都在一个页面里；口径怎么算，界面上直接写明。</p>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>停留时长与跳出率，是真实测出来的</h3>
+        <p>纯靠服务器日志只能数请求数。接入 JS 埋点后，页面卸载时回传停留时长，会话内第二次浏览自动修正跳出标记，指标才有意义。</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>访客按浏览器 localStorage 去重，不依赖 IP 猜测</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>跳出率按会话计算（只浏览 1 页的会话占比）</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>日志侧没有的指标显示「—」，不用 0 或 100% 冒充</li>
+        </ul>
+        <div class="tag-row"><span>PV · UV · IP</span><span>会话 · 停留 · 跳出</span><span>来源 · 设备 · 地域</span></div>
+      </div>
+      <div class="split-visual">
+        <div class="panel">
+          <div class="panel-head"><b>访问概况</b><span class="badge">JS 埋点口径</span></div>
+          <div class="panel-grid">
+            <div class="panel-cell"><b>5</b><small>今日 PV</small><em>昨日 0</em></div>
+            <div class="panel-cell"><b>3</b><small>今日访客</small><em>localStorage 去重</em></div>
+            <div class="panel-cell"><b>3</b><small>会话数</small><em>30 分钟无活动切分</em></div>
+            <div class="panel-cell"><b>33.3%</b><small>跳出率</small><em>会话级</em></div>
+            <div class="panel-cell"><b>8s</b><small>平均停留</small><em>pagehide 回传</em></div>
+            <div class="panel-cell"><b>3</b><small>实时在线</small><em>近 5 分钟活跃</em></div>
+          </div>
+          <div class="panel-foot">示意布局。真实数值随站点与时间变化；口径说明会随数据源自动切换，日志侧不可得的指标显示「—」。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split rev">
+      <div>
+        <h3>上线就有历史数据</h3>
+        <p>nginx 访问日志可以批量导入，不必等新埋点慢慢攒。导入只计 2xx 页面请求，排除静态资源、跳转、404 与扫描路径，爬虫 UA 单独识别。</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>每 15 分钟幂等重导近 2 天，不会越导越多</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>接入埋点后默认以埋点为准，日志单独可查</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>「全部」视图仅用于两者对拍，并明确提示含重复</li>
+        </ul>
+        <div class="tag-row"><span>import_logs.py</span><span>CSV 导出</span><span>近 3 天整段覆盖</span></div>
+      </div>
+      <div class="split-visual">
+        <div class="panel">
+          <div class="panel-head"><b>来源类型</b><span class="badge">示意分布</span></div>
+          <div class="bars">
+            <div class="bar-row"><span class="lab">直接访问</span><span class="track"><span class="fill" style="width:78%"></span></span><span class="n">78%</span></div>
+            <div class="bar-row"><span class="lab">搜索引擎</span><span class="track"><span class="fill" style="width:46%"></span></span><span class="n">46%</span></div>
+            <div class="bar-row"><span class="lab">外部链接</span><span class="track"><span class="fill" style="width:31%"></span></span><span class="n">31%</span></div>
+            <div class="bar-row"><span class="lab">社交媒体</span><span class="track"><span class="fill" style="width:17%"></span></span><span class="n">17%</span></div>
+            <div class="bar-row"><span class="lab">UTM 投放</span><span class="track"><span class="fill" style="width:9%"></span></span><span class="n">9%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 私有化部署（2026-11-28 新增：宣传与交付说明） ===== -->
+<section class="section soft" id="private">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Self-hosted</p>
+      <h2>私有化部署：数据留在你自己的服务器</h2>
+      <p>不是在平台上注册一个账号，而是把服务端源码部署到你自己的机器。采集、存储、看板全走你的网络；数据库是你服务器上的一个 SQLite 文件，备份、迁移、升级节奏都由你掌握。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l6-6 6 6"/><path d="M6 9v7h8V9"/><path d="M10 5v8"/></svg></div><h4>数据不出内网</h4><p>PHP + SQLite 跑在你自己的服务器或内网机器上，采集脚本与回传端点都在你控制的域名下，不经过第三方。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16V9M10 16V4M16 16v-5"/><path d="M2 17h16"/></svg></div><h4>零依赖，足够轻</h4><p>PHP 8.1 + SQLite 扩展 + nginx 就够。不用 MySQL、Redis、Docker、composer，1 核 1G 的小机器也能跑。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 016 0v3"/></svg></div><h4>无外呼、无授权校验</h4><p>没有联网校验授权的逻辑，断网也能统计。代码里没有回传通道，内网隔离环境同样可用。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h12v8H4z"/><path d="M4 6l2-3h8l2 3M8 10h4"/></svg></div><h4>一个文件即全部数据</h4><p>SQLite 单文件就是完整数据库，复制即备份。想迁走、想导出 CSV，都不依赖任何人。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l5 5-8 8-5 1 1-5z"/><path d="M11 4l5 5"/></svg></div><h4>可改名、可改界面</h4><p>拿到源码后，品牌名、配色、统计口径都能按你的需要改，对内对外挂你自己的名字。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg></div><h4>买断交付，不绑长期费</h4><p>部署完成即交付，不强制年费。后续升级、口径维护如需协助，可另行约定。</p></div>
+    </div>
+
+    <div class="split" style="margin-top:64px">
+      <div>
+        <h3>开通流程：三步交付</h3>
+        <p>从提需求到能用，全程有文档；不会写 PHP 也能跑起来。</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><b>1 说清需求</b>：站点数量、月访问量、要不要源码、数据留存天数。</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><b>2 部署交付</b>：装环境、改配置、建库、绑域名，附部署与升级手册。</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><b>3 验收交接</b>：打一次埋点、核对看板数据，之后由你自主运维。</li>
+        </ul>
+      </div>
+      <div class="split-visual">
+        <div class="panel">
+          <div class="panel-head"><b>环境要求</b><span class="badge">最低配置</span></div>
+          <div class="panel-grid">
+            <div class="panel-cell"><b>PHP 8.1</b><small>服务端</small><em>SQLite 扩展</em></div>
+            <div class="panel-cell"><b>nginx</b><small>Web 服务</small><em>Apache 亦可</em></div>
+            <div class="panel-cell"><b>1 核 1G</b><small>机器配置</small><em>VPS / 本地均可</em></div>
+            <div class="panel-cell"><b>0</b><small>必装依赖</small><em>无 MySQL / Redis</em></div>
+          </div>
+          <div class="panel-foot">有域名、能跑 PHP 即可。地域显示需要另附离线 IP 库（约 11MB），不需要可以不装。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="boundary" style="margin-top:56px">
+      <div class="pv-card">
+        <h4><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg>适用场景</h4>
+        <ul>
+          <li><b>外贸独立站</b>：客户与流量在海外，不想把访问数据交给第三方统计平台</li>
+          <li><b>中小企业官网</b>：几个到几十个站点，要一份能自己掌握、随时导出的真实数据</li>
+          <li><b>个人站长 / 内容站</b>：流量不大，看重轻量与隐私，1 核 1G 小机器就能跑</li>
+          <li><b>内网 / 隔离网系统</b>：无法访问外部统计服务，要求数据不出内网</li>
+          <li><b>需要二次开发的团队</b>：拿到源码后改品牌、改口径、按业务扩展</li>
+        </ul>
+      </div>
+      <div class="pv-card no">
+        <h4><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14v.5"/></svg>先说清楚，免得误解</h4>
+        <ul>
+          <li>当前为 v0.1：不含热力图、行为回放、转化漏斗、告警</li>
+          <li>这是把源码装到你机器上的交付，不是平台账号托管</li>
+          <li>授权范围（是否含源码、能否对外再分发）以双方约定为准</li>
+          <li>无公司主体与软著背书；报价与合同按实际需求商定</li>
+        </ul>
+        <p class="disclaimer">以上均为实现事实与交付边界，不含性能或效果承诺。咨询方式见注册页公示。</p>
+      </div>
+    </div>
+
+    <!-- 私有化部署价格 -->
+    <div class="price-block" id="price">
+      <div class="sec-head" style="margin-bottom:36px">
+        <p class="kicker">Pricing</p>
+        <h2>一次性交付，按服务内容定价</h2>
+        <p>私有化部署按下面两档收取，均为一次性费用、不绑年费。具体交付范围与授权约定以双方沟通确认为准。</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="pc-top"><span class="pc-name">自主部署</span><span class="pc-tag">适合有运维能力</span></div>
+          <div class="pc-price"><b>¥500</b><small>一次性</small></div>
+          <p class="pc-desc">交付服务端源码与部署文档，你在自己的机器上完成安装与配置。</p>
+          <ul>
+            <li>全套服务端源码 + 数据库结构</li>
+            <li>部署与升级手册</li>
+            <li>1 次安装问题答疑</li>
+            <li>后续自主运维</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="pc-top"><span class="pc-name">包部署</span><span class="pc-tag">最省心</span></div>
+          <div class="pc-price"><b>¥980</b><small>一次性</small></div>
+          <p class="pc-desc">由我远程完成环境、建库、域名与埋点联调，交付即可用的看板。</p>
+          <ul>
+            <li>包含自主部署档全部内容</li>
+            <li>远程代装环境、改配置、绑域名</li>
+            <li>打一次埋点、核对看板数据</li>
+            <li>验收后自主运维</li>
+          </ul>
+        </div>
+      </div>
+      <p class="price-note">以上为一次性部署服务价，不含服务器与域名费用，也不含后续定制开发。不开放自助注册，如需预约后台演示或咨询私有化部署，请发邮件至 <a href="mailto:you@example.com" style="color:var(--brand)">you@example.com</a>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 能力网格 ===== -->
+<section class="section soft" id="collect">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Capabilities</p>
+      <h2>该有的模块，一个不缺</h2>
+      <p>从趋势到明细，从真人访客到爬虫识别，全部是原生 PHP + SVG 渲染，没有图表库、没有前端构建步骤。</p>
+    </div>
+    <div class="grid-3">
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 15l5-5 3 3 5-7 3 3"/></svg></div><h4>趋势与日报</h4><p>按天查看 PV、访客、会话走势，支持自定义区间、今日/近 7 天/近 30 天快捷切换。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M10 3v7l4 3"/></svg></div><h4>实时访客</h4><p>近 5 分钟活跃会话与在线数；纯日志站没有实时概念时显示「—」而不是 0。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14M10 3c3 3 3 11 0 14M10 3C7 6 7 14 10 17"/><circle cx="10" cy="10" r="7"/></svg></div><h4>来源与 UTM</h4><p>来源域名、来源类型、入口页面、UTM 投放参数，搜索/社交/外链自动归类。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M9 16h2"/></svg></div><h4>访客环境</h4><p>设备、浏览器、操作系统、屏幕、语言、地域分布，UA 解析在服务端完成。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16V9M10 16V4M16 16v-5"/><path d="M2 17h16"/></svg></div><h4>蜘蛛与 AI 爬虫</h4><p>蜘蛛统计与 AI Bot 面板，按 UA 分类识别；未做 PTR 反查，界面已标注这一限制。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v10m0 0l-3-3m3 3l3-3"/><path d="M3 14v3h14v-3"/></svg></div><h4>导出与多站点</h4><p>查询结果导出 CSV；一个账号可管理多个站点，每站独立 site_key 与接入代码。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 接入 ===== -->
+<section class="section" id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Get started</p>
+      <h2>三步接入，不用改构建流程</h2>
+      <p>贴一行代码即可；也可以从站点管理页下载专属 <code class="inl">jutongji.js</code>，传到网站根目录同源加载，页面里不出现第三方域名。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-top"><span class="num">1</span><span class="step-tag">STEP 01</span></div>
+        <h4>添加站点</h4>
+        <p>登录控制台，在「站点管理」填域名，系统会生成该站专属的 site_key。</p>
+      </div>
+      <div class="step">
+        <div class="step-top"><span class="num">2</span><span class="step-tag">STEP 02</span></div>
+        <h4>一行代码，或一个文件</h4>
+        <p>复制下方代码放到 <code class="inl">&lt;/head&gt;</code> 前；或下载站点专属 <code class="inl">jutongji.js</code> 传到网站根目录，改用同源加载。</p>
+      </div>
+      <div class="step">
+        <div class="step-top"><span class="num">3</span><span class="step-tag">STEP 03</span></div>
+        <h4>回看板看数</h4>
+        <p>打开页面产生一次访问，回到控制台刷新即可看到数据；也可导入历史 nginx 日志补齐。</p>
+      </div>
+    </div>
+
+    <div class="code">
+      <div class="code-head"><i></i><i></i><i></i><span>index.html · &lt;/head&gt; 之前</span>
+        <button type="button" id="copyBtn" aria-label="复制接入代码">复制代码</button></div>
+      <pre id="codeBlock"><span class="c">&lt;!-- 聚统计 接入代码 --&gt;</span>
+&lt;<span class="t">script</span> <span class="a">async</span> <span class="a">src</span>=<span class="s">"<span class="ep">https://your-domain.example</span>/jutongji.js?v=7"</span>
+  <span class="a">data-site-key</span>=<span class="s">"你的 site_key"</span>
+  <span class="a">data-endpoint</span>=<span class="s">"<span class="ep">https://your-domain.example</span>"</span>&gt;&lt;/<span class="t">script</span>&gt;</pre>
+    </div>
+    <div class="code-notes">
+      <div class="code-note">
+        <span class="note-tag">默认方式 · 一行代码</span>
+        <p><code class="inl">data-endpoint</code> 写在页面上、不写死在脚本里，换域名只需改这一处（或切 CNAME）。</p>
+      </div>
+      <div class="code-note alt">
+        <span class="note-tag">同源方式 · 一个文件</span>
+        <p>在「站点管理 → 接入代码」下载<b>站点专属 jutongji.js</b>（Site Key 与端点已内嵌）传到网站根目录，模板只留 <code class="inl">&lt;script async src="/jutongji.js"&gt;&lt;/script&gt;</code>；页面不出现统计服务器域名，换域名重新下载覆盖即可。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 隐私与边界 ===== -->
+<section class="section soft" id="privacy">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Privacy &amp; limits</p>
+      <h2>数据归谁，边界在哪，写清楚</h2>
+      <p>自用阶段不夸大能力。做得到的、做不到的，都列在下面。</p>
+    </div>
+    <div class="boundary">
+      <div class="pv-card">
+        <h4><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V5z"/><path d="M7 10l2 2 4-4"/></svg>隐私设计</h4>
+        <ul>
+          <li>不使用 cookie，不读取表单内容，不做跨站追踪</li>
+          <li>地域由离线 IP 库当场推断，精确到省市；明文 IP 不写入数据库</li>
+          <li>visitor_id 由站长站点的 localStorage 生成，不写进 cookie</li>
+          <li>采集脚本与回传端点都在自己的服务器上，无第三方请求</li>
+        </ul>
+        <p class="disclaimer">哈希属于假名化而非匿名化；AI 爬虫识别仅按 UA 分类，未做 PTR 反查，可能误判。</p>
+      </div>
+      <div class="pv-card no">
+        <h4><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14v.5"/></svg>工程与依赖</h4>
+        <ul>
+          <li>PHP 8 + SQLite（WAL），单文件数据库，无需 MySQL / Redis / Docker</li>
+          <li>原生 JS 与 SVG 绘图，零第三方前端库、无构建步骤</li>
+          <li>采集限流、UA 反作弊、验证码与注册/登录会话均由服务端处理</li>
+          <li>默认留存 90 天；日志导入与展示库可分离部署</li>
+        </ul>
+        <p class="disclaimer">以上为实现事实，不含性能或效果承诺。跨境同步场景下展示端最多有约 1 小时延迟。</p>
+      </div>
+      <div class="status-box">
+        <h4>当前状态：v0.1 自用版</h4>
+        <p class="meta">正在真实站点上跑，功能持续补齐中</p>
+        <ul>
+          <li class="y"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>已实现：概览、趋势、日报、实时访客、来源、UTM、页面、访客环境、蜘蛛与 AI Bot、明细、CSV 导出</li>
+          <li class="y"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>已实现：JS 埋点与 nginx 日志双数据源、注册开关、多站点</li>
+          <li class="n"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg>未实现：热力图、行为回放、转化漏斗、自定义事件看板、告警</li>
+        </ul>
+      </div>
+      <div class="status-box">
+        <h4>适用与不适用</h4>
+        <p class="meta">先说清楚，免得用错场景</p>
+        <ul>
+          <li class="y"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>适合：几个到几十个自有站点、想自己掌握数据、机器配置有限</li>
+          <li class="y"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>适合：已有历史 nginx 日志，希望导入后立刻有趋势可看</li>
+          <li class="n"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15"/></svg>不适合：需要跨设备用户识别、归因建模或大规模实时分析</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <div class="wrap cta-in">
+    <h2>把数据，放回自己的服务器</h2>
+    <p>一台小机器、一个 SQLite 文件，就能拥有一套完全自主的访问统计。</p>
+    <div class="cta-actions">
+      <a class="btn primary lg" href="#private">了解私有化部署 <span aria-hidden="true">→</span></a>
+      <a class="btn ghost-light lg" href="data.html">打开数据看板</a>
+    </div>
+    <p class="cta-note">当前为 v0.1；私有化部署的交付范围与报价按实际需求商定，SaaS 注册方式与配额以注册页为准。</p>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="" width="30" height="30">
+          聚统计
+        </a>
+        <p>自托管的网站访问统计。采集脚本、回传端点与数据存放在同一套自建服务里。</p>
+      </div>
+      <div class="foot-col"><h5>产品</h5><a href="#features">产品能力</a><a href="#private">私有化部署</a><a href="#price">部署价格</a><a href="#collect">两种数据源</a><a href="#install">接入方式</a></div>
+      <div class="foot-col"><h5>入口</h5><a href="data.html">数据看板</a><a href="login.html">登录</a><a href="mailto:you@example.com">预约后台演示</a><a href="account.html">账号与数据</a><a href="plan.html">套餐与配额</a></div>
+      <div class="foot-col"><h5>文档</h5><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a><a href="plan.html">数据保留与配额</a><a href="#install">获取接入代码</a></div>
+      <div class="foot-col"><h5>技术</h5><a href="#private">PHP 8 / SQLite</a><a href="#install">JS 埋点</a><a href="#collect">nginx 日志导入</a><a href="#privacy">版本状态</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 聚统计（JuTongJi）· your-domain.example · v0.1 自用版 · 未实现功能不做承诺</span>
+      <span>纯手写实现，零第三方前端依赖 · 数据保存在本站服务器</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 端点跟随当前域名：换域名时首页的接入示例不会教错代码（config.php 亦无需改这里）
+// 非本机访问统一按 https 给出，避免 http 落地页复制出 http 端点导致采集失败。
+(function () {
+  var ep = location.origin;
+  if (/^http:/.test(ep) && !/^(127\.0\.0\.1|localhost|\[::1\])/.test(location.hostname)) {
+    ep = 'https://' + location.host;
+  }
+  document.querySelectorAll('.ep').forEach(function (el) { el.textContent = ep; });
+})();
+
+// 界面示意自动轮播（悬停暂停、点击即切、切后重新计时）
+(function () {
+  var stage = document.querySelector('.showcase-stage');
+  if (!stage) return;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.sc-tab'));
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.browser-screen .pv-view'));
+  var bar = document.getElementById('scBar'), counter = document.getElementById('scCounter');
+  var DURATION = 4200, idx = 0, timer = null, start = 0, paused = false;
+  function show(i) {
+    idx = (i + shots.length) % shots.length;
+    shots.forEach(function (s, n) { s.classList.toggle('on', n === idx); });
+    tabs.forEach(function (t, n) {
+      var on = n === idx;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (counter) counter.textContent = '● 自动展示 · 第 ' + (idx + 1) + '/' + shots.length + ' 页';
+    restart();
+  }
+  function tick() {
+    if (paused) return;
+    var elapsed = Date.now() - start;
+    if (bar) bar.style.transform = 'scaleX(' + Math.min(1, elapsed / DURATION) + ')';
+    if (elapsed >= DURATION) { show(idx + 1); return; }
+    timer = requestAnimationFrame(tick);
+  }
+  function restart() {
+    if (timer) cancelAnimationFrame(timer);
+    start = Date.now();
+    if (bar) bar.style.transform = 'scaleX(0)';
+    timer = requestAnimationFrame(tick);
+  }
+  tabs.forEach(function (t, n) { t.addEventListener('click', function () { show(n); }); });
+  stage.addEventListener('mouseenter', function () { paused = true; });
+  stage.addEventListener('mouseleave', function () { paused = false; restart(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { paused = true; }
+    else { paused = false; restart(); }
+  });
+  restart();
+})();
+
+// 移动端菜单
+(function () {
+  var nav = document.getElementById('nav'), t = document.getElementById('navToggle');
+  t.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      nav.classList.remove('open'); t.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+// 复制接入代码
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('codeBlock').innerText;
+  function done(ok) {
+    btn.textContent = ok ? '已复制 ✓' : '复制失败，请手动选择';
+    setTimeout(function () { btn.textContent = '复制代码'; }, 2000);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); done(ok);
+  }
+});
+
+// 注册开关由后端统一给出，关闭时首页所有注册入口一起隐藏（不是只藏一个）
+fetch('api/auth.php?action=regconf', { credentials: 'same-origin' })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    // 公告文案与开关都由后端统一给出：结束内测只要改 config.php 的 UT_BETA_MODE，
+    // 不用再逐页删这句话（避免某页漏改、对外口径打架）。
+    if (d.notice) {
+      var bb = document.querySelector('#betaBar b');
+      if (bb) bb.textContent = d.notice;
+    }
+    if (d.beta === false) {
+      var bar = document.getElementById('betaBar');
+      if (bar) bar.style.display = 'none';
+    }
+    if (!d.enabled) {
+      document.querySelectorAll('.reg-link, a[href="login.html#register"]').forEach(function (el) {
+        el.style.display = 'none';
+      });
+    }
+  }).catch(function () {
+    // 与 login.html 保持一致：接口异常时按「不开放注册」处理，避免露出无效入口
+    document.querySelectorAll('.reg-link, a[href="login.html#register"]').forEach(function (el) {
+      el.style.display = 'none';
+    });
+  });
+</script>
+<!-- 本站自身埋点：真实验证 JS 采集链路，数据落在「聚统计官网 (your-domain.example)」站点 -->
+<script async src="/jutongji.js?v=7" data-site-key="YOUR_SITE_KEY" data-endpoint="https://your-domain.example"></script>
+</body>
+</html>

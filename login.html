@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 / 注册 - 聚统计（JuTongJi）</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=20261129b">
+<style>
+.doc-links{font-size:12px;color:#64748b;text-align:center;margin-top:14px;line-height:1.9}
+.doc-links a{color:#2563eb;text-decoration:none}
+.doc-links a:hover{text-decoration:underline}
+.agree{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#475569;line-height:1.7;margin:2px 0 0}
+.agree input{margin-top:3px;flex:none}
+.agree a{color:#2563eb;text-decoration:none}
+/* 预约演示提示：不开放自助注册，客户想看后台走线下邮箱预约，邮箱由 regconf 下发 */
+.demo-note{display:flex;align-items:flex-start;gap:8px;background:#eff6ff;border:1px solid #dbeafe;border-radius:9px;padding:10px 12px;margin:0 0 16px;font-size:12.5px;line-height:1.7;color:#1e3a8a}
+.demo-note .t{flex:none;font-size:10.5px;font-weight:700;color:#fff;background:#2563eb;border-radius:4px;padding:1px 6px;margin-top:2px}
+.demo-note b{font-weight:700}
+.demo-note a{display:inline-block;background:#fff;border:1px solid #bfdbfe;border-radius:6px;padding:1px 7px;color:#1d4ed8;font-weight:700;text-decoration:none}
+.demo-note a:hover{background:#dbeafe}
+</style>
+</head>
+<body class="marketing login-page">
+<div class="login-card">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="26" height="26">聚统计</a>
+  <div class="demo-note" id="demoNote"><span class="t">演示</span><span>
+    <b>本站不开放自助注册，私有化部署与后台演示走线下预约。</b><br>
+    想先看后台长什么样？发邮件预约演示，或了解私有化部署：<br>
+    <span id="demoContact"><a id="consultMail" href="mailto:you@example.com">you@example.com</a></span>
+  </span></div>
+  <h1 id="authTitle">登录控制台</h1>
+  <!-- 不开放自助注册：只保留登录 tab；注册表单由 regconf.enabled=false 隐藏 -->
+  <div class="auth-tabs" id="authTabs">
+    <button type="button" class="tab active" data-tab="login">登录</button>
+  </div>
+
+  <form id="loginForm">
+    <label>邮箱<input class="form-input" name="email" type="email" autocomplete="username" required></label>
+    <label>密码<input class="form-input" name="password" type="password" autocomplete="current-password" required></label>
+    <label>验证码<div class="captcha-row"><input class="form-input" name="captcha" required placeholder="计算结果" autocomplete="off">
+       <img class="captcha-img" data-src="api/captcha.php" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="点击刷新" title="点击刷新"></div></label>
+    <button class="btn primary full" type="submit">登录</button>
+    <p id="msg" class="msg"></p>
+  </form>
+
+  <form id="regForm" class="auth-hidden">
+    <label>邮箱<input class="form-input" name="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+    <label>密码<input class="form-input" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="至少 8 位，含字母和数字"></label>
+    <label>确认密码<input class="form-input" name="password2" type="password" autocomplete="new-password" required></label>
+    <label>验证码<div class="captcha-row"><input class="form-input" name="captcha" required placeholder="计算结果" autocomplete="off">
+       <img class="captcha-img" data-src="api/captcha.php" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="点击刷新" title="点击刷新"></div></label>
+    <label class="agree"><input type="checkbox" name="agree" required>
+      <span>我已阅读并同意 <a href="terms.html" target="_blank">《服务条款》</a> 与 <a href="privacy.html" target="_blank">《隐私政策》</a>，并了解本站数据保留与删除规则。</span></label>
+    <button class="btn primary full" type="submit">注册并进入控制台</button>
+    <p id="regMsg" class="msg"></p>
+  </form>
+
+  <p class="hint" id="authHint">已持有账号？登录后进入控制台。免费版可添加 1 个站点。</p>
+  <div class="doc-links">
+    <a href="plan.html">套餐与配额</a> · <a href="terms.html">服务条款</a> · <a href="privacy.html">隐私政策</a> · <a href="account.html">账号与数据</a>
+  </div>
+</div>
+<script>
+const loginForm = document.getElementById('loginForm');
+const regForm   = document.getElementById('regForm');
+const tabs      = document.getElementById('authTabs');
+
+// 验证码答案存在 session 里，同一时刻只加载「当前可见」的那张图，
+// 避免两个表单各刷一次导致用户看到的图和答案对不上。
+function setCaptcha(form) {
+  const img = form.querySelector('.captcha-img');
+  img.src = img.dataset.src + '?t=' + Date.now();
+}
+function switchTab(tab) {
+  const isReg = tab === 'reg';
+  tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  loginForm.classList.toggle('auth-hidden', isReg);
+  regForm.classList.toggle('auth-hidden', !isReg);
+  document.getElementById('authTitle').textContent = isReg ? '注册账号' : '登录控制台';
+  document.getElementById('authHint').textContent = isReg
+    ? '注册后自动登录，免费版可添加 1 个站点。'
+    : '已持有账号？登录后进入控制台。免费版可添加 1 个站点。';
+  setCaptcha(isReg ? regForm : loginForm);
+}
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (b && !tabs.classList.contains('auth-hidden')) switchTab(b.dataset.tab);
+});
+document.querySelectorAll('.captcha-img').forEach(img => {
+  img.addEventListener('click', () => setCaptcha(img.closest('form')));
+});
+
+loginForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(loginForm);
+  const msg = document.getElementById('msg'); msg.textContent = '登录中…';
+  try {
+    const r = await fetch('api/auth.php?action=login', {
+      method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin',
+      body: JSON.stringify({email:f.get('email'), password:f.get('password'), captcha:f.get('captcha')})
+    });
+    const d = await r.json();
+    if (d.ok) location.href = 'data.html';
+    else { msg.textContent = d.message || '登录失败'; setCaptcha(loginForm); loginForm.querySelector('[name=captcha]').value = ''; }
+  } catch (err) { msg.textContent = '网络错误：' + err.message; setCaptcha(loginForm); }
+});
+
+regForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(regForm);
+  const msg = document.getElementById('regMsg');
+  if (f.get('password') !== f.get('password2')) {
+    msg.textContent = '两次密码不一致'; setCaptcha(regForm);
+    regForm.querySelector('[name=captcha]').value = ''; return;
+  }
+  if (!f.get('agree')) { msg.textContent = '请先勾选同意服务条款与隐私政策'; return; }
+  msg.textContent = '注册中…';
+  try {
+    const r = await fetch('api/auth.php?action=register', {
+      method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin',
+      body: JSON.stringify({email:f.get('email'), password:f.get('password'),
+                            captcha:f.get('captcha'), invite:f.get('invite') || '', agree:true})
+    });
+    const d = await r.json();
+    if (d.ok) location.href = 'data.html';
+    else { msg.textContent = d.message || '注册失败'; setCaptcha(regForm); regForm.querySelector('[name=captcha]').value = ''; }
+  } catch (err) { msg.textContent = '网络错误：' + err.message; setCaptcha(regForm); }
+});
+
+// 开关由后端统一给出：不开放自助注册时连注册 tab 一起隐藏，只留登录 + 预约演示入口
+(async function init() {
+  let conf = {enabled:false};
+  try {
+    const r = await fetch('api/auth.php?action=regconf', {credentials:'same-origin'});
+    conf = await r.json();
+  } catch (e) { /* 接口异常时按「不开放注册」处理，避免露出无效入口 */ }
+  // 预约演示邮箱由后端统一下发：以后换邮箱只改 config.php 的 UT_CONSULT_EMAIL
+  if (conf.consult_email) {
+    const a = document.getElementById('consultMail');
+    if (a) { a.textContent = conf.consult_email; a.href = 'mailto:' + conf.consult_email; }
+  }
+  // 不开放自助注册：注册表单始终隐藏，只显示登录；若日后重新开放，改 config.php 的 UT_ALLOW_REGISTER
+  if (!conf.enabled) {
+    regForm.classList.add('auth-hidden');
+    tabs.classList.add('auth-hidden');
+  }
+  switchTab('login');
+})();
+</script>
+<script async src="/jutongji.js?v=7" data-site-key="YOUR_SITE_KEY" data-endpoint="https://your-domain.example"></script>
+</body>
+</html>
