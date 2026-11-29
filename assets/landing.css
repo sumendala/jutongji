@@ -207,6 +207,7 @@ button{font:inherit}
 .split p{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.85}
 .split ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
 .split li{display:flex;gap:10px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.split li b{white-space:nowrap;flex:none}
 .split li svg{width:17px;height:17px;color:var(--teal);flex:none;margin-top:2px}
 .tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
 .tag-row span{font:11.5px/1 var(--mono);color:var(--ink2);background:var(--soft2);
