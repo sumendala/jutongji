@@ -570,13 +570,13 @@ fetch('api/auth.php?action=regconf', { credentials: 'same-origin' })
       if (bar) bar.style.display = 'none';
     }
     if (!d.enabled) {
-      document.querySelectorAll('.reg-link, a[href="login.html#register"]').forEach(function (el) {
+      document.querySelectorAll('.reg-link').forEach(function (el) {
         el.style.display = 'none';
       });
     }
   }).catch(function () {
     // 与 login.html 保持一致：接口异常时按「不开放注册」处理，避免露出无效入口
-    document.querySelectorAll('.reg-link, a[href="login.html#register"]').forEach(function (el) {
+    document.querySelectorAll('.reg-link').forEach(function (el) {
       el.style.display = 'none';
     });
   });
