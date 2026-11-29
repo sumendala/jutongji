@@ -57,7 +57,7 @@
     <div>
       <p class="eyebrow"><span class="dot"></span>能看清爬虫与 AI 的极简私有统计 · 数据自主 · 零第三方依赖</p>
       <h1>访问数据，<br>留在<em>你自己的服务器</em>上</h1>
-      <p class="sub">一套 PHP 8 + SQLite 的极简统计，<strong>可以整套装进你自己的服务器</strong>：数据不出内网、无第三方 SDK、不存明文 IP。<strong class="spot">每个访问当场分类——真人、搜索引擎、AI 爬虫、扫描器分开统计</strong>，GPTBot、BytesSpider、批量扫描一眼可辨，不再把爬虫当成「增长」。页面加一行 JS 就能采集 PV、UV、会话、来源与停留时长，也能导入历史 nginx 日志补齐过去的数据。</p>
+      <p class="sub">一套 PHP 8 + SQLite 的极简统计，<strong>可以整套装进你自己的服务器</strong>：数据不出内网、无第三方 SDK、不存明文 IP。<strong class="spot">每个访问当场分类——真人、搜索引擎、AI 爬虫、扫描器分开统计</strong>，GPTBot、BytesSpider、批量扫描都能区分出来。页面加一行 JS 就能采集 PV、UV、会话、来源与停留时长，也能导入历史 nginx 日志补齐过去的数据。</p>
       <div class="hero-cta">
         <a class="btn primary lg" href="#private">了解私有化部署 <span aria-hidden="true">→</span></a>
         <a class="btn lg" href="data.html">打开数据看板</a>
@@ -255,13 +255,13 @@
       <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 016 0v3"/></svg></div><h4>无外呼、无授权校验</h4><p>没有联网校验授权的逻辑，断网也能统计。代码里没有回传通道，内网隔离环境同样可用。</p></div>
       <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h12v8H4z"/><path d="M4 6l2-3h8l2 3M8 10h4"/></svg></div><h4>一个文件即全部数据</h4><p>SQLite 单文件就是完整数据库，复制即备份。想迁走、想导出 CSV，都不依赖任何人。</p></div>
       <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l5 5-8 8-5 1 1-5z"/><path d="M11 4l5 5"/></svg></div><h4>可改名、可改界面</h4><p>拿到源码后，品牌名、配色、统计口径都能按你的需要改，对内对外挂你自己的名字。</p></div>
-      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg></div><h4>买断交付，不绑长期费</h4><p>部署完成即交付，不强制年费。后续升级、口径维护如需协助，可另行约定。</p></div>
+      <div class="cap"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg></div><h4>交付后由你自主运维</h4><p>源码与数据库都在你自己的机器上，部署完成后即可独立运行、自行升级；如需协助可另行约定。</p></div>
     </div>
 
     <div class="split" style="margin-top:64px">
       <div>
         <h3>开通流程：三步交付</h3>
-        <p>从提需求到能用，全程有文档；不会写 PHP 也能跑起来。</p>
+        <p>按文档操作即可完成；不会写 PHP 也能跑起来。</p>
         <ul>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><b>1 说清需求</b>：站点数量、月访问量、要不要源码、数据留存天数。</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><b>2 部署交付</b>：装环境、改配置、建库、绑域名，附部署与升级手册。</li>
@@ -299,44 +299,17 @@
           <li>当前为 v0.1：不含热力图、行为回放、转化漏斗、告警</li>
           <li>这是把源码装到你机器上的交付，不是平台账号托管</li>
           <li>授权范围（是否含源码、能否对外再分发）以双方约定为准</li>
-          <li>无公司主体与软著背书；报价与合同按实际需求商定</li>
+          <li>无公司主体与软著背书；交付与授权范围按实际需求商定</li>
         </ul>
-        <p class="disclaimer">以上均为实现事实与交付边界，不含性能或效果承诺。咨询方式见注册页公示。</p>
+        <p class="disclaimer">以上均为实现事实与交付边界，不含性能或效果承诺。</p>
       </div>
     </div>
 
-    <!-- 私有化部署价格 -->
-    <div class="price-block" id="price">
-      <div class="sec-head" style="margin-bottom:36px">
-        <p class="kicker">Pricing</p>
-        <h2>一次性交付，按服务内容定价</h2>
-        <p>私有化部署按下面两档收取，均为一次性费用、不绑年费。具体交付范围与授权约定以双方沟通确认为准。</p>
+    <div class="boundary" style="margin-top:40px">
+      <div class="pv-card">
+        <h4><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg>私有化部署与演示咨询</h4>
+        <p style="margin:10px 0 0">本站不开放自助注册。若需要私有化部署或预约后台演示，请发邮件至 <a href="mailto:you@example.com" style="color:var(--brand)">you@example.com</a>，交付范围与授权约定按实际需求商定。</p>
       </div>
-      <div class="price-grid">
-        <div class="price-card">
-          <div class="pc-top"><span class="pc-name">自主部署</span><span class="pc-tag">适合有运维能力</span></div>
-          <div class="pc-price"><b>¥500</b><small>一次性</small></div>
-          <p class="pc-desc">交付服务端源码与部署文档，你在自己的机器上完成安装与配置。</p>
-          <ul>
-            <li>全套服务端源码 + 数据库结构</li>
-            <li>部署与升级手册</li>
-            <li>1 次安装问题答疑</li>
-            <li>后续自主运维</li>
-          </ul>
-        </div>
-        <div class="price-card featured">
-          <div class="pc-top"><span class="pc-name">包部署</span><span class="pc-tag">最省心</span></div>
-          <div class="pc-price"><b>¥980</b><small>一次性</small></div>
-          <p class="pc-desc">由我远程完成环境、建库、域名与埋点联调，交付即可用的看板。</p>
-          <ul>
-            <li>包含自主部署档全部内容</li>
-            <li>远程代装环境、改配置、绑域名</li>
-            <li>打一次埋点、核对看板数据</li>
-            <li>验收后自主运维</li>
-          </ul>
-        </div>
-      </div>
-      <p class="price-note">以上为一次性部署服务价，不含服务器与域名费用，也不含后续定制开发。不开放自助注册，如需预约后台演示或咨询私有化部署，请发邮件至 <a href="mailto:you@example.com" style="color:var(--brand)">you@example.com</a>。</p>
     </div>
   </div>
 </section>
@@ -467,7 +440,7 @@
       <a class="btn primary lg" href="#private">了解私有化部署 <span aria-hidden="true">→</span></a>
       <a class="btn ghost-light lg" href="data.html">打开数据看板</a>
     </div>
-    <p class="cta-note">当前为 v0.1；私有化部署的交付范围与报价按实际需求商定，SaaS 注册方式与配额以注册页为准。</p>
+    <p class="cta-note">当前为 v0.1；私有化部署与演示请邮件咨询，本站不开放自助注册。</p>
   </div>
 </section>
 
@@ -482,7 +455,7 @@
         </a>
         <p>自托管的网站访问统计。采集脚本、回传端点与数据存放在同一套自建服务里。</p>
       </div>
-      <div class="foot-col"><h5>产品</h5><a href="#features">产品能力</a><a href="#private">私有化部署</a><a href="#price">部署价格</a><a href="#collect">两种数据源</a><a href="#install">接入方式</a></div>
+      <div class="foot-col"><h5>产品</h5><a href="#features">产品能力</a><a href="#private">私有化部署</a><a href="#private">部署咨询</a><a href="#collect">两种数据源</a><a href="#install">接入方式</a></div>
       <div class="foot-col"><h5>入口</h5><a href="data.html">数据看板</a><a href="login.html">登录</a><a href="mailto:you@example.com">预约后台演示</a><a href="account.html">账号与数据</a><a href="plan.html">套餐与配额</a></div>
       <div class="foot-col"><h5>文档</h5><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a><a href="plan.html">数据保留与配额</a><a href="#install">获取接入代码</a></div>
       <div class="foot-col"><h5>技术</h5><a href="#private">PHP 8 / SQLite</a><a href="#install">JS 埋点</a><a href="#collect">nginx 日志导入</a><a href="#privacy">版本状态</a></div>
