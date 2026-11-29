@@ -1,7 +1,6 @@
 server
 {
     listen 80;
-    listen 8081;
     # 改成你自己的域名
     server_name your-domain.example;
     root /path/to/webroot;
@@ -9,8 +8,16 @@ server
     access_log /path/to/logs/access.log;
     error_log  /path/to/logs/error.log;
 
-    include enable-php-81.conf;
+    # PHP-FPM：把 PHP 请求交给本机 php-fpm。
+    # 端口写法（常见）用下面这行；若你的 php-fpm 用 socket，改成：
+    #   fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_pass 127.0.0.1:9000;
+    }
 
+    # 安全：这些路径/文件绝不能对外
     location = /init.php { deny all; }
     location ^~ /deploy/ { deny all; }
     location ^~ /tools/ { deny all; }
@@ -19,6 +26,10 @@ server
     location ~ \.(db|sqlite|log|bak|ini)$ { deny all; }
     location ~ .*\.(js|css)$ { expires 1h; }
 }
+
+# HTTPS 建议用 certbot 自动签发，不在本项目范围内；
+# 采集接口用 sendBeacon  exemption，http/https 都能上报，但生产建议上 HTTPS。
+# 本例是静态页面 + PHP API，不需要 rewrite 到 index.php；PHP 由上面的 location ~ \.php$ 处理。
 
 # 可选：若要合并 www 到主域，下面放开这段（注意给采集 POST 单独返回 204，
 # 否则 301 会把 POST 变 GET 丢掉 body）：

@@ -4,7 +4,7 @@
 
 > 项目定位不是"轻量版 Matomo"，而是解决一个具体痛点：**2026 年流量里到底有多少是真人、多少是 GPTBot / BytesSpider / 各种扫描器**。别人做极简，我们做"看得清"。
 
-> 🚀 想直接部署？先看 [部署前必改.md](部署前必改.md)（3 处占位符，改完就能跑）。
+> 🚀 想直接部署？先看 [部署前必改.md](部署前必改.md)（4 处占位符，改完就能跑）。
 
 ## 仓库地址
 
@@ -31,7 +31,7 @@
 | 双数据源 | JS 埋点为主 + nginx 日志导入补齐历史，可分别查看与对拍 |
 | 多站点 | 一个后台管理多个站点，总览 + 单站下钻 |
 | 隐私 | 明文 IP 不落盘（只写哈希与离线库推断的地域）；无第三方 SDK / CDN |
-| 数据自主 | SQLite 单文件，备份迁移就是一个文件；90 天默认留存，到期自动清理 |
+| 数据自主 | SQLite 单文件，备份迁移就是一个文件；留存窗口默认 90 天按站点可配，到期清理由 `tools/maintenance.py` 完成（开源版未内置该脚本，见下方说明） |
 | 导出 | CSV 导出，接口无外部依赖 |
 
 ## 它不能做什么（诚实边界）
@@ -43,29 +43,36 @@
 
 ## 快速开始
 
-要求：**PHP 8.1+**（含 pdo_sqlite）、**nginx**（或任意能跑 PHP 的 web 服务器）、1 核 1G 即可。
+环境要求（需自备，脚本不会替你安装）：
+
+- **PHP 8.1+**，装好 `pdo_sqlite`、`mbstring` 扩展，同时有 **php-fpm**（Web 用）和 **php-cli**（命令行用）
+- **`openssl` 命令**（`install.sh` 用它生成随机密钥）
+- **nginx**（或任意能跑 PHP 的 Web 服务器）
+- 1 核 1G 即可，SQLite 单文件无需单独数据库服务
 
 ```bash
 # 1. 放到你的 web 根目录
 git clone https://github.com/sumendala/jutongji.git ./your-domain
 cd ./your-domain
 
-# 2. 一次性初始化（生成管理员、空库、密钥）
+# 2. 改 4 处占位符（域名 / site_key / 数据目录 / IP 库路径），见「部署前必改.md」
+
+# 3. 一次性初始化（生成密钥、建空库、创建管理员；不安装 PHP/nginx）
 bash deploy/install.sh
+#    CentOS/宝塔若 web 用户是 www：WEB_USER=www bash deploy/install.sh
 
-# 3. 配置 web 服务器（示例见 deploy/nginx.conf.example，把域名/IP换成你自己的）
-#    - root 指向项目根目录
-#    - 所有路径重写到 index.php 的规则按你的实际情况调整
+# 4. 配置 nginx：参考 deploy/nginx.conf.example 改成你自己的域名、root 和 fastcgi_pass
+#    本项目是静态页面 + PHP API，不需要 rewrite 到 index.php
 
-# 4. 浏览器打开 https://你的域名/login.html，用 install.sh 输出的管理员账号登录
+# 5. 浏览器打开 https://你的域名/login.html，用 install.sh 输出的管理员账号登录
 ```
 
-初始化会做三件事：
-- 生成采集密钥盐，写到 webroot 之外的 `secret.key`（权限 600）
-- 创建 SQLite 数据库（默认在项目 `data/` 下，生产建议移到 webroot 外）
-- 创建管理员账号（初始随机密码，只在控制台打印一次）
+`install.sh` 做三件事（**只初始化，不装 PHP/nginx**）：
+- 生成采集密钥盐，写到 webroot 之外的 `secret`（权限 600）
+- 创建 SQLite 空库
+- 创建管理员账号（初始随机密码，只在控制台打印一次），Web 服务器、扩展、nginx 需你自己装好
 
-**安全提醒**：`secret.key` 必须属主为 web 运行用户（如 `www:www`）、权限 600，否则 PHP 读不到会在JSON 前吐 Warning。这个值参与 IP/访客哈希，**部署后不要换**，换了历史 UV/IP 去重口径会断档。
+**安全提醒**：密钥文件 `secret` 必须属主为 web 运行用户（Debian/Ubuntu 是 `www-data`、CentOS/宝塔是 `www`）、权限 600，否则 PHP 读不到会在 JSON 前吐 Warning。这个值参与 IP/访客哈希，**部署后不要换**，换了历史 UV/IP 去重口径会断档。
 
 ## 接入你的网站
 
@@ -100,16 +107,19 @@ index.html / login.html / data.html / account.html   前台与后台页面
 api/         采集、鉴权、统计查询、验证码、邮件接口
 lib/         公共库：traffic 分类、traffic_rules.json、region 地域、xdb IP 库客户端
 assets/      前端 CSS/JS/logo
-tools/       import_logs.py 日志导入（保留），其余运维脚本见"私有 ops"说明
-deploy/      install.sh、nginx vhost 示例、证书脚本
+import_logs.py   nginx 日志导入脚本（命令行运行）
+deploy/      install.sh 初始化脚本、nginx.conf.example 配置示例
 ```
+
+> 注：双机冷备、校准、巡检、自动清理等运维脚本属自用私有工具，**未随开源发布**；数据目录、密钥、IP 库数据文件也都不在仓库里。
 
 ## 技术栈与许可
 
 - 后端：PHP 8.1+（原生，无 Composer 依赖）
 - 存储：SQLite（WAL 模式）
 - 前端：原生 JS + SVG，无框架、无 CDN
-- 地域：ip2region v4 离线库（需自行下载 xdb 数据文件放到 webroot 外）
+- 地域：ip2region v4 离线库。客户端 `lib/xdb/Searcher.class.php` 已随源码提供，但 **xdb 数据文件不在仓库里**（约 11MB），需自行下载 `ip2region_v4.xdb` 放到 webroot 外，并把路径填进 `lib/region.php:21` 的 `UT_REGION_XDB`；不装不影响采集，只是地域显示「未知」。数据源：https://github.com/lionsoul2014/ip2region/tree/master/data/xdb
+- 留存清理：项目默认 90 天窗口，但自动清理脚本 `tools/maintenance.py`（双库对账/孤儿清理）属私有运维、**未随开源发布**。开源版需自行按 `retention_days` 写定时清理，否则数据不会自动删除。
 - 许可：**GPL-3.0** —— 可自由使用、修改、私有部署；若分发修改版须同样开源。GPL 不禁止你提供收费的部署与维护服务。
 
 ## 说在最后
