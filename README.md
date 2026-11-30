@@ -11,7 +11,13 @@
 - **GitHub**：https://github.com/sumendala/jutongji
 - **Gitee（国内下载更快）**：https://gitee.com/xblockchain/jutongji
 
-> 两个平台内容一致，任选其一。
+> 两个平台代码一致，任选其一。
+
+## 在线看效果
+
+- **官网 / 公开演示**：https://jutongji.com/?utm_source=github&utm_medium=readme&utm_campaign=oss
+
+想先看界面再决定要不要自己装，可以去官网看公开看板；安装问题直接提 issue。
 
 ---
 
