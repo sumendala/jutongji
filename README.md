@@ -17,7 +17,7 @@
 
 - **官网 / 公开演示**：https://jutongji.com/?utm_source=github&utm_medium=readme&utm_campaign=oss
 
-想先看界面再决定要不要自己装，可以去官网看公开看板；安装问题直接提 issue。
+想先看界面再决定要不要自己装，可以去官网看公开看板；安装问题直接提 issue，也可以发邮件到 **963@aliyun.com**。
 
 ---
 
